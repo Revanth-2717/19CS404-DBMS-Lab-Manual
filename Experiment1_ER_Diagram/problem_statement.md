@@ -1,147 +1,145 @@
-# ER Diagram Workshop – Submission Template
+# Experiment 1: Entity-Relationship (ER) Diagram
 
-## Objective
-To understand and apply ER modeling concepts by creating ER diagrams for real-world applications.
+## 🎯 Objective:
+To understand and apply the concepts of ER modeling by creating an ER diagram for a real-world application.
 
-## Purpose
-Gain hands-on experience in designing ER diagrams that represent database structure including entities, relationships, attributes, and constraints.
-
----
-
-# Scenario A: City Fitness Club Management
-
-**Business Context:**  
-FlexiFit Gym wants a database to manage its members, trainers, and fitness programs.
-
-**Requirements:**  
-- Members register with name, membership type, and start date.  
-- Each member can join multiple programs (Yoga, Zumba, Weight Training).  
-- Trainers assigned to programs; a program may have multiple trainers.  
-- Members may book personal training sessions with trainers.  
-- Attendance recorded for each session.  
-- Payments tracked for memberships and sessions.
-
-### ER Diagram:
-<img width="1032" height="682" alt="fitness" src="https://github.com/user-attachments/assets/da561460-e66f-4bdf-97b8-56988258a6a2" />
-
-### Entities and Attributes
-
-| Entity           | Attributes (PK, FK)                                                                | Notes                           |
-| ---------------- | ---------------------------------------------------------------------------------- | ------------------------------- |
-| Member           | **Member_ID (PK),** Name, Membership_Type, Start_Date                              | Stores member information       |
-| Program          | **Program_ID (PK),** Program_Name, Duration                                        | Fitness programs offered        |
-| Trainer          | **Trainer_ID (PK),** Trainer_Name, Specialization                                  | Trainers assigned to programs   |
-| Training_Session | **Session_ID (PK),** Session_Date, Attendance, **Member_ID (FK), Trainer_ID (FK)** | Personal training sessions      |
-| Payment          | **Payment_ID (PK),** Amount, Payment_Date, Payment_Type, **Member_ID (FK)**        | Membership and session payments |
-
-### Relationships and Constraints
-
-| Relationship                               | Cardinality                                                                | Participation                      | Notes                                                                     |
-| ------------------------------------------ | -------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------- |
-| Member joins Program                       | Many-to-Many (M:N)                                                         | Partial                            | A member can join multiple programs, and a program can have many members. |
-| Trainer assigned to Program                | Many-to-Many (M:N)                                                         | Total (Program), Partial (Trainer) | Every program has at least one trainer.                                   |
-| Member books Training Session with Trainer | Member (1:M), Trainer (1:M), Session belongs to one member and one trainer | Total (Session)                    | A member may book multiple sessions with trainers.                        |
-| Member makes Payment                       | One-to-Many (1:M)                                                          | Partial                            | A member can make multiple payments.                                      |
-
-
-
-### Assumptions
-- Attendance is recorded for every personal training session.
-- Each training session involves one member and one trainer.
-- Payments include both membership fees and personal training session fees.
----
-
-# Scenario B: City Library Event & Book Lending System
-
-**Business Context:**  
-The Central Library wants to manage book lending and cultural events.
-
-**Requirements:**  
-- Members borrow books, with loan and return dates tracked.  
-- Each book has title, author, and category.  
-- Library organizes events; members can register.  
-- Each event has one or more speakers/authors.  
-- Rooms are booked for events and study.  
-- Overdue fines apply for late returns.
-
-### ER Diagram:
-<img width="1102" height="798" alt="library" src="https://github.com/user-attachments/assets/7ec9892a-ea7c-438b-816e-5703b2f95d3b" />
-
-### Entities and Attributes
-
-| Entity  | Attributes (PK, FK)                                                                               | Notes                                  |
-| ------- | ------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| Member  | **Member_ID (PK),** Name, Phone, Email                                                            | Library members                        |
-| Book    | **Book_ID (PK),** Title, Author, Category                                                         | Books available in the library         |
-| Loan    | **Loan_ID (PK),** Loan_Date, Return_Date, Due_Date, Fine_Amount, **Member_ID (FK), Book_ID (FK)** | Records borrowed books                 |
-| Event   | **Event_ID (PK),** Event_Name, Event_Date                                                         | Library events                         |
-| Speaker | **Speaker_ID (PK),** Speaker_Name, Expertise                                                      | Authors or speakers invited for events |
-| Room    | **Room_ID (PK),** Room_Name, Capacity                                                             | Rooms used for events and study        |
-
-### Relationships and Constraints
-
-| Relationship               | Cardinality                     | Participation | Notes                                                                      |
-| -------------------------- | ------------------------------- | ------------- | -------------------------------------------------------------------------- |
-| Member borrows Book        | Many-to-Many (M:N) through Loan | Partial       | A member can borrow many books, and a book can be borrowed multiple times. |
-| Member registers for Event | Many-to-Many (M:N)              | Partial       | Members may register for multiple events.                                  |
-| Event has Speaker          | Many-to-Many (M:N)              | Total (Event) | Every event has at least one speaker.                                      |
-| Event uses Room            | Many-to-One (M:1)               | Total (Event) | Each event is conducted in one room.                                       |
-
-### Assumptions
-- A book can be borrowed by only one member at a time.
-- Fine amount is calculated only for overdue books.
-- Every event is conducted in a single room but a room can host many events over time.
+## 📚 Purpose:
+The purpose of this workshop is to gain hands-on experience in designing ER diagrams that visually represent the structure of a database including entities, relationships, attributes, and constraints.
 
 ---
 
-# Scenario C: Restaurant Table Reservation & Ordering
+## 🧪 Choose One Scenario:
 
-**Business Context:**  
-A popular restaurant wants to manage reservations, orders, and billing.
+### 🔹 Scenario 1: University Database
+Design a database to manage students, instructors, programs, courses, and student enrollments. Include prerequisites for courses.
 
-**Requirements:**  
-- Customers can reserve tables or walk in.  
-- Each reservation includes date, time, and number of guests.  
-- Customers place food orders linked to reservations.  
-- Each order contains multiple dishes; dishes belong to categories (starter, main, dessert).  
-- Bills generated per reservation, including food and service charges.  
-- Waiters assigned to serve reservations.
+**User Requirements:**
+- Academic programs grouped under departments.
+- Students have admission number, name, DOB, contact info.
+- Instructors with staff number, contact info, etc.
+- Courses have number, name, credits.
+- Track course enrollments by students and enrollment date.
+- Add support for prerequisites (some courses require others).
 
-### ER Diagram:
-<img width="1142" height="802" alt="restaurant" src="https://github.com/user-attachments/assets/3fea8ee5-6602-48bd-9af2-5f0cdb985031" />
+## 📝 Tasks:
+1. Identify entities, relationships, and attributes.
+2. Draw the ER diagram using any tool (draw.io, dbdiagram.io, hand-drawn and scanned).
+3. Include:
+   - Cardinality & participation constraints
+   - Prerequisites for University OR Billing for Hospital
+4. Explain:
+   - Why you chose the entities and relationships.
+   - How you modeled prerequisites or billing.
 
-### Entities and Attributes
+# ER Diagram Submission - Yedlapalli Charan Teja
 
-| Entity      | Attributes (PK, FK)                                                                                       | Notes                              |
-| ----------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Customer    | **Customer_ID (PK),** Customer_Name, Phone                                                                | Restaurant customers               |
-| Reservation | **Reservation_ID (PK),** Reservation_Date, Reservation_Time, Guests, **Customer_ID (FK), Waiter_ID (FK)** | Table reservations                 |
-| Order       | **Order_ID (PK),** Order_Date, Total_Amount, **Reservation_ID (FK)**                                      | Food orders placed by customers    |
-| Dish        | **Dish_ID (PK),** Dish_Name, Price, Category                                                              | Menu items                         |
-| Bill        | **Bill_ID (PK),** Food_Charges, Service_Charges, Total_Bill, **Reservation_ID (FK)**                      | Billing details                    |
-| Waiter      | **Waiter_ID (PK),** Waiter_Name, Shift                                                                    | Restaurant staff serving customers |
+## Scenario Chosen:
+University 
 
-### Relationships and Constraints
+## ER Diagram:
+![UNIVERSITY DATABASE](https://github.com/user-attachments/assets/58dd2f2f-c88b-4ccc-a719-6216b47200c4)
 
-| Relationship                   | Cardinality        | Participation       | Notes                                                                       |
-| ------------------------------ | ------------------ | ------------------- | --------------------------------------------------------------------------- |
-| Customer makes Reservation     | One-to-Many (1:M)  | Partial             | A customer may have multiple reservations.                                  |
-| Reservation places Order       | One-to-Many (1:M)  | Total (Order)       | Each order belongs to one reservation.                                      |
-| Order contains Dish            | Many-to-Many (M:N) | Total (Order)       | An order may contain multiple dishes, and a dish can appear in many orders. |
-| Reservation assigned to Waiter | Many-to-One (M:1)  | Total (Reservation) | Each reservation is served by one waiter.                                   |
-| Reservation generates Bill     | One-to-One (1:1)   | Total               | One bill is generated for each completed reservation.                       |
 
-### Assumptions
-- Walk-in customers are also recorded as reservations.
-- Each reservation is served by one waiter.
-- One bill is generated for each reservation after all orders are completed.
+## Entities and Attributes:
+Student: Register no, Name, Date of Birth, Email id, Dept, Year enrolled
 
----
+Faculty: Faculty Id, Name, Department, Phone no, Email Id, Courses taught
 
-## Instructions for Students
+Course: Course Id, Course name, Credits
 
-1. Complete **all three scenarios** (A, B, C).  
-2. Identify entities, relationships, and attributes for each.  
-3. Draw ER diagrams using **draw.io / diagrams.net** or hand-drawn & scanned.  
-4. Fill in all tables and assumptions for each scenario.  
-5. Export the completed Markdown (with diagrams) as **a single PDF**
+Slots: Classroom no, Timings, Capacity
+
+Hostel: Hostel Id, Room no, Warden
+
+Library: Location, Department
+
+Clubs: Name, Technical, Cultural, Sports
+
+Final Exam: GPA, Score
+
+Mode of Transport: Bus, Personal Vehicle
+
+## Relationships and Constraints:
+1. Chooses (Student → Slots)
+
+Cardinality: Many-to-One (Many students can choose one slot)
+
+Participation: Partial (Not all students must choose slots)
+
+2. Enrolls (Student → Course)
+
+Cardinality: Many-to-Many (A student can enroll in many courses and a course can have many students)
+
+Participation: Partial (A student may or may not enroll)
+
+3. Attempts (Student → Course)
+
+Cardinality: Many-to-Many (A student can attempt many courses; a course can be attempted by many students)
+
+Participation: Partial
+
+4. Joins (Faculty → Faculty)
+
+Cardinality: One-to-One (Each faculty joins once)
+
+Participation: Total (All faculty must join)
+
+5. Teaches (Faculty → Course)
+
+Cardinality: One-to-Many (One faculty can teach many courses)
+
+Participation: Partial (Faculty may or may not teach courses)
+
+6. Borrows (Student → Library)
+
+Cardinality: Many-to-One (Many students borrow from one library)
+
+Participation: Partial (Not all students borrow)
+
+7. Evaluation (Student → Final Exam)
+
+Cardinality: One-to-One (One student has one final evaluation)
+
+Participation: Total (All students must have evaluation)
+
+8. Stays in (Student → Hostel)
+
+Cardinality: Many-to-One (Many students stay in one hostel)
+
+Participation: Partial (Some students may not stay in hostel)
+
+9. Travel (Student → Mode of Transport)
+
+Cardinality: One-to-One (Each student chooses one mode: Bus or Personal Vehicle)
+
+Participation: Partial (Some students may not need transport)
+...
+
+## Extension (Prerequisite):
+Prerequisite Modeling:
+
+In this ER diagram, prerequisites are implicitly handled under the "Attempts" and "Enrolls" relationships between Student and Course.
+
+If needed, a Prerequisite relationship between Course and Course can be added (self-relationship), indicating that one course is a prerequisite for another.
+
+## Design Choices:
+Entities like Student, Faculty, Course, Hostel, Library, Clubs were chosen because they are core components of a university system.
+
+Slots were added to capture the timetable and capacity management.
+
+Final Exam entity was introduced separately to focus on evaluation (GPA, Score) rather than just linking marks inside Student or Course.
+
+Mode of Transport was separated because not all students need it; it also provides flexibility to extend for new transport modes later.
+
+Relationships like Enrolls, Attempts, Teaches help maintain real-world connections between students, courses, and faculty.
+
+Participation (total/partial) and cardinality (1:1, 1:N, N:M) decisions were based on practical university scenarios (e.g., one student can enroll in many courses but must have one GPA).
+
+## RESULT
+A clear and normalized ER diagram for a university database was successfully designed.
+
+It captures major activities like enrollment, teaching, staying, traveling, evaluation, and participation in clubs.
+
+The structure supports future extensions easily (e.g., adding Prerequisite courses, Billing systems).
+
+Relationships are properly defined with correct cardinality and participation, making the database design robust and realistic.
